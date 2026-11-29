@@ -1,0 +1,6 @@
+{
+  "name": "My Study Space",
+  "description": "Offline Android stylus study space with subject notebooks, PDF textbooks, story library, flashcards, study timer, and an on-device offline AI tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

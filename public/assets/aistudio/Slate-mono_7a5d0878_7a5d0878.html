@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Slate</title><meta name="theme-color" content="#ededeb"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}#app{display:flex;flex-direction:column;height:100%}main{flex:1;overflow-y:auto}.wrap{max-width:1152px;margin:0 auto;display:flex;flex-direction:column}.grid{display:grid}.pill svg{width:18px;height:18px}.badge svg{width:28px;height:28px}.book,.tile{animation:in .5s both}.b2,.t2{animation-delay:.05s}.b3,.t3{animation-delay:.1s}.b4,.t4{animation-delay:.15s}.b5,.t5{animation-delay:.2s}.b6,.t6{animation-delay:.25s}.t7{animation-delay:.3s}@keyframes in{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+
+:root{--bg:#ececea;--bg2:#e2e2df;--ink:#0c0c0c;--mute:#74746f;--line:#0c0c0c1f;--hard:#0c0c0c;--card:#f9f9f7;--inv:#0c0c0c;--invt:#f9f9f7;--sh:0 1px 0 #fff inset,0 1px 2px #0000000d,0 14px 28px -16px #0000003a;--dot:#0c0c0c14}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--bg2:#131313;--ink:#f2f2ef;--mute:#8d8d89;--line:#f2f2ef24;--hard:#f2f2ef;--card:#151515;--inv:#f2f2ef;--invt:#0a0a0a;--sh:0 1px 0 #ffffff0d inset,0 14px 28px -16px #000;--dot:#f2f2ef12}}
+body{font-family:"Inter","SF Pro Display","Helvetica Neue",Arial,sans-serif;background:radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/20px 20px,linear-gradient(180deg,var(--bg2),var(--bg) 45%);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 24px 12px;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 78%,transparent);z-index:2}
+.t{font:italic 700 28px/1 Georgia,"Times New Roman",serif;letter-spacing:-1px;display:flex;align-items:center;gap:10px}
+.t::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--inv);box-shadow:0 0 0 4px var(--line),0 0 0 9px color-mix(in srgb,var(--ink) 5%,transparent);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--line),0 0 0 14px color-mix(in srgb,var(--ink) 3%,transparent)}}
+.pill{min-height:44px;min-width:96px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 18px;font-weight:600;font-size:14px;box-shadow:var(--sh);transition:.2s}
+.pill:hover{background:var(--inv);color:var(--invt)}.pill:active{transform:scale(.95)}
+main{padding:34px 24px calc(48px + env(safe-area-inset-bottom,0px))}
+.wrap{gap:52px}
+h2{display:flex;align-items:center;gap:14px;font:italic 400 38px/1 Georgia,"Times New Roman",serif;letter-spacing:-1.5px;margin-bottom:20px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h2::before{content:"06";order:2;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+section+section h2::before{content:"07"}
+.grid{gap:14px}.nb,.st{grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.st{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){
+ .nb{grid-template-columns:repeat(4,1fr)}.nb .b1{grid-column:span 2}.nb .b6{grid-column:span 2}
+ .st{grid-template-columns:repeat(4,1fr)}.st .t1{grid-column:span 2;grid-row:span 2}.st .t6,.st .t7{grid-column:span 2}
+}
+.book,.tile{position:relative;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,color .3s,box-shadow .35s;outline-offset:3px;isolation:isolate}
+.book::before,.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--mx,80%) var(--my,0%),color-mix(in srgb,var(--ink) 10%,transparent),transparent 65%);opacity:.7;transition:opacity .3s}
+.book:focus-visible,.tile:focus-visible,.pill:focus-visible{outline:2px solid var(--hard)}
+.book{min-height:168px;padding:18px;border-radius:26px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left}
+.book .no{position:absolute;top:6px;left:14px;font:italic 400 84px/1 Georgia,serif;color:transparent;-webkit-text-stroke:1px var(--line);letter-spacing:-4px;transition:.35s;z-index:-1}
+.book .e{position:absolute;top:16px;right:18px;font-size:34px;filter:grayscale(1) contrast(1.15);transition:.4s}
+.book .n{font:italic 400 28px/1 Georgia,serif;letter-spacing:-1px}
+.book::after,.tile::after{content:"↗";position:absolute;right:16px;bottom:14px;font-size:18px;opacity:0;transform:translate(-8px,8px);transition:.35s}
+.book:hover,.tile:hover{background:var(--inv);color:var(--invt);transform:translateY(-5px);box-shadow:0 24px 36px -16px #0007}
+.book:hover::after,.tile:hover::after{opacity:1;transform:none}
+.book:hover .no{-webkit-text-stroke-color:#ffffff40}.book:hover .e{filter:grayscale(1) invert(1);transform:rotate(-10deg) scale(1.15)}
+.book:active,.tile:active{transform:scale(.97)}
+.tile{min-height:140px;padding:16px;border-radius:26px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left}
+.badge{width:50px;height:50px;border-radius:18px;border:1px solid var(--line);display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 5%,transparent);transition:.35s}
+.tile .l{font-size:15px;font-weight:650;letter-spacing:-.3px}
+.tile:hover .badge{border-color:#ffffff40;transform:rotate(12deg) scale(1.08)}
+.t1{background:var(--inv);color:var(--invt);justify-content:space-between}
+.t1::before{background:radial-gradient(340px circle at var(--mx,70%) var(--my,10%),#ffffff26,transparent 65%)}
+.t1 .badge{background:#ffffff1c;border-color:#ffffff30;width:64px;height:64px;border-radius:22px}.t1 .badge svg{width:34px;height:34px}
+.t1 .l{font:italic 400 34px/1 Georgia,serif;letter-spacing:-1.2px}
+.t1:hover{background:var(--card);color:var(--ink)}.t1:hover .badge{background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:var(--line)}
+@media(max-width:899px){.t1 .l{font-size:22px}}
+
+/* orange: just a pinch */
+:root{--or:#ff6b1a}
+::selection{background:var(--or);color:#fff}
+.t::before{background:var(--or);box-shadow:0 0 0 4px color-mix(in srgb,var(--or) 25%,transparent),0 0 0 9px color-mix(in srgb,var(--or) 10%,transparent)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--or) 25%,transparent),0 0 0 14px color-mix(in srgb,var(--or) 8%,transparent)}}
+h2::before{background:radial-gradient(circle,var(--or) 0 3px,transparent 3.5px) 9px 50%/12px 12px no-repeat;padding-left:22px}
+.book::after,.tile::after{color:var(--or);font-weight:700}
+.book:hover .no{-webkit-text-stroke-color:var(--or)}
+.t1 .badge::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--or);border:2px solid var(--inv)}
+.t1 .badge{position:relative;overflow:visible}
+.t1:hover .badge::after{border-color:var(--card)}
+.book:focus-visible,.tile:focus-visible,.pill:focus-visible{outline-color:var(--or)}
+.pill:active{border-color:var(--or)}
+
+/* v2: logo dot removed, a bit more orange */
+.t::before{display:none}
+h2::after{background:linear-gradient(90deg,var(--or) 0 56px,var(--line) 56px);height:2px;border-radius:2px}
+.tile:not(.t1) .badge{color:var(--or)}
+.tile:not(.t1):hover .badge{color:var(--or);background:#ffffff14}
+.t1 .badge{color:#fff}
+.pill:hover{background:var(--or);border-color:var(--or);color:#fff}
+.book:hover,.tile:hover{box-shadow:inset 0 3px 0 var(--or),0 24px 36px -16px #0007}
+.book .no{-webkit-text-stroke-color:color-mix(in srgb,var(--or) 45%,var(--line))}
+</style></head><body><div id="app"><header><button type="button" class="pill" style="visibility:hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back</button><div class="t">Slate</div><button type="button" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button></header>
+<main><div class="wrap"><section><h2>My Notebooks</h2><div class="grid nb"><button type="button" class="book b1"><span class="no">01</span><span class="e">🔭</span><span class="n">Physics</span></button><button type="button" class="book b2"><span class="no">02</span><span class="e">🧪</span><span class="n">Chemistry</span></button><button type="button" class="book b3"><span class="no">03</span><span class="e">📐</span><span class="n">Maths</span></button><button type="button" class="book b4"><span class="no">04</span><span class="e">🌱</span><span class="n">Biology</span></button><button type="button" class="book b5"><span class="no">05</span><span class="e">📖</span><span class="n">English</span></button><button type="button" class="book b6"><span class="no">06</span><span class="e">✒️</span><span class="n">Hindi</span></button></div></section><section><h2>Study</h2><div class="grid st"><button type="button" class="tile t1"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span><span class="l">Novi AI</span></button><button type="button" class="tile t2"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="l">My Textbooks</span></button><button type="button" class="tile t3"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 11h8"/><path d="M8 7h6"/></svg></span><span class="l">Story Library</span></button><button type="button" class="tile t4"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span><span class="l">Python Lab</span></button><button type="button" class="tile t5"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></span><span class="l">Search</span></button><button type="button" class="tile t6"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg></span><span class="l">Study Tools</span></button><button type="button" class="tile t7"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></span><span class="l">Settings</span></button></div></section></div></main></div><script>document.querySelectorAll(".book,.tile").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")})})</script></body></html>

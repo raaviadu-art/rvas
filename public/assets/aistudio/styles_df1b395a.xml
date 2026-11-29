@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.StudySpace" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#E9EEF1</item>
+        <item name="android:statusBarColor">#1D2B3A</item>
+        <item name="android:navigationBarColor">#1D2B3A</item>
+    </style>
+</resources>
